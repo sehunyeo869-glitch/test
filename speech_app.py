@@ -125,7 +125,7 @@ def chatgpt_coach(client: OpenAI, transcript: str, metrics: dict, lang="ko") -> 
             {"role":"system","content":"You are an expert speech coach."},
             {"role":"user","content":speech_coach_prompt(transcript, metrics, lang=lang)}
         ],
-        temperature=0.4,
+       
     )
     return r.choices[0].message.content.strip()
 
@@ -137,7 +137,7 @@ def chatgpt_text_edit(client: OpenAI, text: str, lang="ko") -> str:
             {"role":"system","content":"You are an expert writing tutor and speech editor."},
             {"role":"user","content":text_edit_prompt(text, lang=lang)}
         ],
-        temperature=0.3,
+    
     )
     return r.choices[0].message.content.strip()
 
